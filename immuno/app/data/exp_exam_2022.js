@@ -5,13 +5,12 @@
   var SECTIONS = window.ORIGINAL_SECTIONS = window.ORIGINAL_SECTIONS || [];
 
   var HTML = ''
-    + '<p class="exam-note">以下为 2020 级兽医免疫学（2022 年考）回忆版，据考后备忘录整理，非官方原卷；名解为全英文出题（10 题），选择、判断仅回忆出考点，大题 4 问共 20 分。</p>'
     + '<h3>一、名词解释（全英文）</h3>'
     + '<ol class="exam-list">'
-    + '<li>immunogenicity</li><li>antibody</li><li>immune response（原文记作 immuneresponse）</li><li>opsonization</li><li>polyclonal antibody</li>'
+    + '<li>immunogenicity</li><li>antibody</li><li>immune response</li><li>opsonization</li><li>polyclonal antibody</li>'
     + '<li>complement</li><li>Naive T cell</li><li>precipitation</li><li>Hypersensitivity</li><li>Vaccine</li>'
     + '</ol>'
-    + '<h3>二、选择题（回忆考点）</h3>'
+    + '<h3>二、选择题</h3>'
     + '<ol class="exam-list">'
     + '<li>克隆选择学说提出者</li>'
     + '<li>免疫原性的影响因素（实例比较）</li>'
@@ -34,7 +33,7 @@
     + '<li>凝集实验有（实例）</li>'
     + '<li>基因工程活载体疫苗是（实例）</li>'
     + '</ol>'
-    + '<h3>三、判断题（回忆考点）</h3>'
+    + '<h3>三、判断题</h3>'
     + '<ol class="exam-list">'
     + '<li>战胜天花靠强化天然免疫</li>'
     + '<li>半抗原性质</li>'
@@ -55,7 +54,7 @@
     + '<li>免疫过程的注意事项（3 分）</li>'
     + '</ol>';
 
-  var PLAIN = '2020 级兽医免疫学（2022 年）考试回忆版（非官方原卷）。'
+  var PLAIN = ''
     + '一、名词解释（英文）：immunogenicity、antibody、immune response、opsonization、polyclonal antibody、complement、Naive T cell、precipitation、Hypersensitivity、Vaccine。'
     + '二、选择题：克隆选择学说提出者；免疫原性的影响因素（实例比较）；TI 抗原特点；抗原性影响因素；抗原表位；弗氏完全佐剂组分；抗原抗体结合作用力；多聚体抗体；中枢免疫器官；抗原递呈细胞有哪些；巨噬细胞有哪些；MHC Ⅰ 识别的受体分子是；TCR 分子复合物包括；C3 转化酶活性（具体名字）；细胞因子特点；内源性抗原加工递呈分子有；天然免疫屏障有；Ⅱ 型超敏反应有（实例）；凝集实验有（实例）；基因工程活载体疫苗是（实例）。'
     + '三、判断：战胜天花靠强化天然免疫；半抗原性质；抗原抗体结合表位；骨髓为免疫应答提供场所；树突细胞由淋巴样干细胞分化；发热红肿疼痛是因为免疫系统受到攻击；补体经典途径和替代途径最后都要攻膜；MHC Ⅰ 为外源性，MHC Ⅱ 类为内源性；Ⅰ 型超敏反应需要 5-8 小时；同剂量下，灭活比减毒效果差。'
@@ -64,7 +63,7 @@
   if (!SECTIONS.some(function (x) { return x.id === 'exam-imm-2022'; })) {
     SECTIONS.push({
       id: 'exam-imm-2022', group: '真题', chapter: '2022（2020级）',
-      title: '2022（2020级）免疫学 · 回忆题', pages: '回忆版', kind: 'exam',
+      title: '2022（2020级）免疫学 · 真题', pages: '真题', kind: 'exam',
       html: HTML, plain: PLAIN,
     });
   }

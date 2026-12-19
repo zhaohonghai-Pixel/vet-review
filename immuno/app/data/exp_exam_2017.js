@@ -5,19 +5,18 @@
   var SECTIONS = window.ORIGINAL_SECTIONS = window.ORIGINAL_SECTIONS || [];
 
   var HTML = ''
-    + '<p class="exam-note">以下为 2017 级兽医免疫学考试回忆（备忘录标题“2020 普通班免疫”，记录时间 2020 年 1 月 12 日），非官方原卷；名解为英文出题，其中 IMP 一题给出英文全称。</p>'
     + '<h3>一、名词解释</h3>'
     + '<ol class="exam-list">'
-    + '<li>opsonization（调理作用）</li><li>CI（原文如此，疑为补体 C1 或 CⅠ/MHC Ⅰ）</li><li>MHC Ⅱ</li><li>细胞因子（cytokine）</li><li>chemotaxis（趋化作用）</li>'
+    + '<li>opsonization（调理作用）</li><li>CI</li><li>MHC Ⅱ</li><li>细胞因子（cytokine）</li><li>chemotaxis（趋化作用）</li>'
     + '<li>IMP（给出全称：Innate Molecular Pattern）</li><li>immune（免疫）</li><li>DC</li><li>被动免疫</li><li>独特型（idiotype）</li>'
     + '</ol>'
-    + '<h3>二、选择题（回忆考点）</h3>'
+    + '<h3>二、选择题</h3>'
     + '<ol class="exam-list">'
     + '<li>参与 T 细胞活化第二信号的分子</li>'
     + '<li>第一个制备减毒疫苗的科学家</li>'
     + '<li>免疫的基本功能</li>'
     + '</ol>'
-    + '<h3>三、填空题（回忆考点）</h3>'
+    + '<h3>三、填空题</h3>'
     + '<ol class="exam-list">'
     + '<li>免疫的特点</li>'
     + '<li>任写免疫学的三个分支学科</li>'
@@ -37,7 +36,7 @@
     + '<li>阐述 T 细胞活化的基本过程</li>'
     + '</ol>';
 
-  var PLAIN = '2017 级兽医免疫学考试回忆（备忘录“2020 普通班免疫”，2020 年 1 月 12 日，非官方原卷）。'
+  var PLAIN = ''
     + '一、名解：opsonization 调理作用，CI，MHCⅡ，细胞因子 cytokine，chemotaxis 趋化作用，IMP（给的全称 Innate Molecular Pattern），immune，DC，被动免疫，独特型 idiotype。'
     + '二、选择：参与 T 细胞活化第二信号的分子；第一个制备减毒疫苗的科学家；免疫的基本功能。'
     + '三、填空：免疫的特点；任写免疫学的三个分支学科；任写三个免疫学电泳技术；与黏膜免疫相关的是，与 Ⅰ 型超敏相关的是，首次免疫产生的是，动物体内含量最多的是。'
@@ -47,7 +46,7 @@
   if (!SECTIONS.some(function (x) { return x.id === 'exam-imm-2017'; })) {
     SECTIONS.push({
       id: 'exam-imm-2017', group: '真题', chapter: '2017 级（2020.01）',
-      title: '2017 级免疫学 · 回忆题', pages: '回忆版', kind: 'exam',
+      title: '2017 级免疫学 · 真题', pages: '真题', kind: 'exam',
       html: HTML, plain: PLAIN,
     });
   }

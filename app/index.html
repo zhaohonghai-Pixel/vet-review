@@ -88,7 +88,7 @@
 
   <div class="workspace" id="workspace">
     <aside class="outline" id="outline" aria-label="研习目录">
-      <div class="outline-head">
+      <div class="outline-head" id="outlineHead" role="button" tabindex="0" title="点击收起研习目录" aria-expanded="true">
         <div class="outline-title"><svg class="icon"><use href="#i-layers"/></svg><span>研习目录</span></div>
         <span class="outline-count" id="outlineCount"></span>
       </div>
@@ -102,16 +102,20 @@
         <span><kbd>←</kbd><kbd>→</kbd> 翻页</span>
         <span><kbd>Esc</kbd> 关闭</span>
       </div>
+      <button type="button" class="outline-rail" id="outlineRail" title="展开研习目录" aria-label="展开研习目录">
+        <svg class="icon"><use href="#i-layers"/></svg><span>研习目录</span>
+      </button>
     </aside>
     <div class="drawer-backdrop" id="drawerBackdrop"></div>
 
     <section class="pane source-pane" id="sourcePane" aria-label="原文">
       <div class="pane-bar">
-        <div class="pane-bar-left">
+        <div class="pane-bar-left" id="paneBarLeft" role="button" tabindex="0" title="点击收起原文" aria-expanded="true">
           <span class="live-dot"></span>
           <span class="pane-label">原文</span>
           <span class="pane-sep">/</span>
           <span class="pane-meta" id="sourceMeta">P1</span>
+          <span class="pane-fold" aria-hidden="true">‹</span>
         </div>
         <div class="source-tools">
           <span class="tool-hint">滚动原文 · 右侧自动同步</span>
@@ -125,6 +129,9 @@
       <div class="source-scroll" id="sourceScroll">
         <article class="source-paper" id="sourceContent"></article>
       </div>
+      <button type="button" class="source-rail" id="sourceRail" title="展开原文" aria-label="展开原文">
+        <svg class="icon"><use href="#i-book"/></svg><span id="sourceRailLabel">原文</span>
+      </button>
     </section>
 
     <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="拖动调整左右宽度" tabindex="0"><span></span></div>

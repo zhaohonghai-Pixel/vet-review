@@ -8,14 +8,14 @@
     subject: '兽医药理学',
     docTitle: '兽医药理学研习台',
     exportPrefix: '兽医药理学-学习进度',
-    examSub: '大三上 · 药理真题回忆（非官方原卷，题干经整理）',
+    examSub: '大三上 · 药理历年真题',
     author: '动医241赵弘扬',
     slogan: '随便共享，严禁转卖',
     thanks: '感谢动医院辩论队，特别感谢 yzf 学长',
     examDefault: 'exam-2025',
     popular: ['青霉素G', '首过效应', '肝肠循环', '糖皮质激素', '抗球虫药', '消毒防腐药', '阿莫西林', '不良反应'],
-    helpExam: '收录 2018、2020、2022–2026 年回忆题，逐题给出采分点与答题框架；每道真题都配有对应自测题（按原卷题号标注）。',
-    helpFoot: '内容依据《YZF 兽医药理学总结》原文整理；真题为 2018、2020、2022–2026 年考生回忆版（2026 年为 23 级《兽医临床药理》），非官方原卷，题干与答案仅供复习参考。若与任课老师课件冲突，以老师课件为准。',
+    helpExam: '收录 2018、2020、2022–2026 年真题，逐题给出采分点与答题框架；每道真题都配有对应自测题（按题号标注）。',
+    helpFoot: '内容仅供参考。',
     hub: '../hub/index.html',
     single: false,
   }, window.APP_CONFIG || {});
@@ -48,6 +48,8 @@
     mastered: new Set(Array.isArray(saved.mastered) ? saved.mastered : []),
     wrong: new Set(Array.isArray(saved.wrong) ? saved.wrong : []),
     outlineCollapsed: typeof saved.outlineCollapsed === 'boolean' ? saved.outlineCollapsed : window.innerWidth < 1180,
+    sourceCollapsed: !!saved.sourceCollapsed,
+    headCollapsed: !!saved.headCollapsed,
     mobileView: 'source',
     cardIndex: 0,
     cardFlipped: false,
@@ -89,6 +91,7 @@
         lastId: state.sectionId, mastered: Array.from(state.mastered), wrong: Array.from(state.wrong),
         quiz: state.quizState,
         theme: state.theme, fontSize: state.read.source, read: state.read, outlineCollapsed: state.outlineCollapsed,
+        sourceCollapsed: state.sourceCollapsed, headCollapsed: state.headCollapsed,
       }));
     } catch (e) { /* storage may be unavailable */ }
   }
@@ -292,6 +295,25 @@
     }
     state.outlineCollapsed = !state.outlineCollapsed;
     app.classList.toggle('outline-collapsed', state.outlineCollapsed);
+    const oh = $('#outlineHead');
+    if (oh) { oh.title = state.outlineCollapsed ? '点击展开研习目录' : '点击收起研习目录'; oh.setAttribute('aria-expanded', String(!state.outlineCollapsed)); }
+    save();
+  }
+
+  function toggleSource() {
+    if (window.innerWidth <= 980) return;
+    state.sourceCollapsed = !state.sourceCollapsed;
+    app.classList.toggle('source-collapsed', state.sourceCollapsed);
+    const pbl = $('#paneBarLeft');
+    if (pbl) { pbl.title = state.sourceCollapsed ? '点击展开原文' : '点击收起原文'; pbl.setAttribute('aria-expanded', String(!state.sourceCollapsed)); }
+    save();
+  }
+
+  function toggleExplainHead() {
+    state.headCollapsed = !state.headCollapsed;
+    app.classList.toggle('head-collapsed', state.headCollapsed);
+    const tb = $('#explainTitleBlock');
+    if (tb) { tb.title = state.headCollapsed ? '点击展开标题' : '点击收起标题'; tb.setAttribute('aria-expanded', String(!state.headCollapsed)); }
     save();
   }
 
@@ -303,7 +325,11 @@
     const idx = SECTION_INDEX.get(sec.id);
     const prev = SECTIONS[idx - 1], next = SECTIONS[idx + 1];
     const isExam = sec.kind === 'exam';
-    sourceMeta.textContent = isExam ? (sec.pages || '回忆版') : sec.pages;
+    sourceMeta.textContent = isExam ? (sec.pages || '真题') : sec.pages;
+    const railLabel = $('#sourceRailLabel');
+    if (railLabel) railLabel.textContent = isExam ? '真题' : '原文';
+    const pbl = $('#paneBarLeft');
+    if (pbl) { pbl.title = state.sourceCollapsed ? '点击展开原文' : '点击收起原文'; pbl.setAttribute('aria-expanded', String(!state.sourceCollapsed)); }
     sourceContent.innerHTML = `
       <header class="source-header">
         <div class="source-kicker">
@@ -324,7 +350,7 @@
             <span class="nav-title">${next ? esc(next.title) : '已是最后一节'}</span>
           </button>
         </div>
-        <p class="source-note">${isExam ? '真题为考生回忆整理，仅供复习参考；答案与解析在右侧「逐题精讲」。' : '划线术语可直接点击，右侧会定位到对应释义卡。'}</p>
+        <p class="source-note">${isExam ? '内容仅供参考；答案与解析在右侧「逐题精讲」。' : '划线术语可直接点击，右侧会定位到对应释义卡。'}</p>
         <div class="source-credit">
           <span class="credit-author">作者：${esc(CFG.author)}</span>
           <span class="credit-sep">·</span>
@@ -570,8 +596,8 @@
     ];
     explainHead.innerHTML = `
       <div class="explain-title-row">
-        <div style="min-width:0">
-          <div class="explain-kicker"><span class="kind">${isExam ? '真题精讲' : '精读释义'}</span><span>${esc(sec.chapter)}</span></div>
+        <div class="explain-title-block" id="explainTitleBlock" role="button" tabindex="0" title="${state.headCollapsed ? '点击展开标题' : '点击收起标题'}" aria-expanded="${!state.headCollapsed}">
+          <div class="explain-kicker"><span class="kind">${isExam ? '真题精讲' : '精读释义'}</span><span>${esc(sec.chapter)}</span>${icon('right', 'kicker-caret')}</div>
           <h2 class="explain-title">${esc(sec.title)}</h2>
         </div>
         <div class="explain-head-actions">
@@ -1334,7 +1360,7 @@
       if (!dragging) return;
       const rect = workspace.getBoundingClientRect();
       const x = e.touches ? e.touches[0].clientX : e.clientX;
-      const outlineW = app.classList.contains('outline-collapsed') ? 0 : (outline.getBoundingClientRect().width || 0);
+      const outlineW = outline.getBoundingClientRect().width || 0;
       const minSource = Math.min(440, rect.width * 0.42);
       const maxExplain = Math.max(360, rect.width - outlineW - minSource - 7);
       const next = clamp(rect.right - x - 3.5, 360, Math.min(680, maxExplain));
@@ -1342,7 +1368,7 @@
     };
     const onUp = () => { if (!dragging) return; dragging = false; sp.classList.remove('dragging'); document.body.style.userSelect = ''; };
     sp.addEventListener('pointerdown', (e) => {
-      if (window.innerWidth <= 980) return;
+      if (window.innerWidth <= 980 || app.classList.contains('source-collapsed')) return;
       dragging = true; sp.classList.add('dragging'); document.body.style.userSelect = 'none';
       try { sp.setPointerCapture(e.pointerId); } catch (err) {}
       e.preventDefault();
@@ -1352,6 +1378,7 @@
     sp.addEventListener('pointercancel', onUp);
     sp.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (app.classList.contains('source-collapsed')) return;
       e.preventDefault();
       const cur = parseFloat(getComputedStyle(workspace).getPropertyValue('--explain-w')) || 500;
       const next = clamp(cur + (e.key === 'ArrowLeft' ? 24 : -24), 360, 680);
@@ -1363,6 +1390,19 @@
   function bindEvents() {
     $('#outlineBtn').addEventListener('click', toggleOutline);
     $('#menuBtn').addEventListener('click', toggleOutline);
+    const outlineHeadEl = $('#outlineHead');
+    if (outlineHeadEl) outlineHeadEl.addEventListener('click', toggleOutline);
+    const outlineRailEl = $('#outlineRail');
+    if (outlineRailEl) outlineRailEl.addEventListener('click', toggleOutline);
+    const sourcePaneEl = $('#sourcePane');
+    if (sourcePaneEl) {
+      sourcePaneEl.addEventListener('click', (e) => {
+        if (e.target.closest('#sourceRail') || e.target.closest('#paneBarLeft')) toggleSource();
+      });
+      sourcePaneEl.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('#paneBarLeft')) { e.preventDefault(); toggleSource(); }
+      });
+    }
     $('#drawerBackdrop').addEventListener('click', closeDrawer);
     $('#themeBtn').addEventListener('click', toggleTheme);
     $('#helpBtn').addEventListener('click', openHelp);
@@ -1427,8 +1467,12 @@
     explainHead.addEventListener('click', (e) => {
       const tab = e.target.closest('.explain-tab');
       if (tab) { switchTab(tab.dataset.tab); return; }
-      if (e.target.closest('#masterBtn')) toggleMastered();
-      if (e.target.closest('#printBtn')) printSection();
+      if (e.target.closest('#masterBtn')) { toggleMastered(); return; }
+      if (e.target.closest('#printBtn')) { printSection(); return; }
+      if (e.target.closest('#explainTitleBlock')) toggleExplainHead();
+    });
+    explainHead.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('#explainTitleBlock')) { e.preventDefault(); toggleExplainHead(); }
     });
 
     explainContent.addEventListener('click', (e) => {
@@ -1585,6 +1629,8 @@
     applyTheme();
     applyRead();
     app.classList.toggle('outline-collapsed', state.outlineCollapsed);
+    app.classList.toggle('source-collapsed', state.sourceCollapsed);
+    app.classList.toggle('head-collapsed', state.headCollapsed);
     app.dataset.mobileView = state.mobileView;
     if (!Array.from(state.mastered).every(id => SECTION_MAP.has(id))) {
       state.mastered = new Set(Array.from(state.mastered).filter(id => SECTION_MAP.has(id)));

@@ -5,7 +5,6 @@
   var SECTIONS = window.ORIGINAL_SECTIONS = window.ORIGINAL_SECTIONS || [];
 
   var HTML = ''
-    + '<p class="exam-note">以下为 2025 年（22 级）兽医免疫学考试回忆版，据考后备忘录整理，非官方原卷；名解为全英文出题（10 题）。原注：名解把往年的都看一遍就差不多，大题和简答同理，但至少要把 PPT 看一遍。</p>'
     + '<h3>一、名词解释（全英文）</h3>'
     + '<ol class="exam-list">'
     + '<li>hapten</li><li>抗原决定簇</li><li>adjuvant</li><li>免疫应答</li><li>chemotaxis</li>'
@@ -22,19 +21,17 @@
     + '<ol class="exam-list">'
     + '<li>ELISA 法基本原理，ELISA 法检测禽流感病毒步骤</li>'
     + '<li>以宿主初次接触到的胞外感染为例，叙述细菌中蛋白质类抗原激发获得性免疫应答的基本过程</li>'
-    + '</ol>'
-    + '<p class="exam-note">原注：名解把往年的都看一遍就差不多，大题和简答同理，但至少要把 PPT 看一遍。</p>';
+    + '</ol>';
 
-  var PLAIN = '2025 年（22 级）兽医免疫学考试回忆版（非官方原卷）。'
+  var PLAIN = ''
     + '一、名词解释（全英文）：1. hapten 2. 抗原决定簇 3. adjuvant 4. 免疫应答 5. chemotaxis 6. subunit vaccine 7. 三型超敏反应 8. Idiotype 9. 自然获得性免疫 10. 调理作用。'
     + '二、简答题：1. 抗原的抗原性所含两方面内涵 2. 补体激活经典途径 3. 什么是免疫预防，人工免疫预防的两个方面 4. 血清学反应有何应用？列举 5 种不同应用场景。'
-    + '三、大题：1. ELISA 法基本原理，ELISA 法检测禽流感病毒步骤 2. 以宿主初次接触到的胞外感染为例，叙述细菌中蛋白质类抗原激发获得性免疫应答的基本过程。'
-    + '原注：名解把往年的都看一遍就差不多，大题和简答同理，但至少要把 PPT 看一遍。';
+    + '三、大题：1. ELISA 法基本原理，ELISA 法检测禽流感病毒步骤 2. 以宿主初次接触到的胞外感染为例，叙述细菌中蛋白质类抗原激发获得性免疫应答的基本过程。';
 
   if (!SECTIONS.some(function (x) { return x.id === 'exam-imm-2025'; })) {
     SECTIONS.push({
       id: 'exam-imm-2025', group: '真题', chapter: '2025（22级）',
-      title: '2025（22级）免疫学 · 回忆题', pages: '回忆版', kind: 'exam',
+      title: '2025（22级）免疫学 · 真题', pages: '真题', kind: 'exam',
       html: HTML, plain: PLAIN,
     });
   }
