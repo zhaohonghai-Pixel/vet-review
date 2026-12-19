@@ -310,10 +310,11 @@
   }
 
   function toggleExplainHead() {
+    if (window.innerWidth <= 980) return;
     state.headCollapsed = !state.headCollapsed;
     app.classList.toggle('head-collapsed', state.headCollapsed);
     const tb = $('#explainTitleBlock');
-    if (tb) { tb.title = state.headCollapsed ? '点击展开标题' : '点击收起标题'; tb.setAttribute('aria-expanded', String(!state.headCollapsed)); }
+    if (tb) { tb.title = state.headCollapsed ? '点击展开精讲栏' : '点击收起精讲栏'; tb.setAttribute('aria-expanded', String(!state.headCollapsed)); }
     save();
   }
 
@@ -589,6 +590,8 @@
     const exp = expFor(sec.id);
     const isExam = sec.kind === 'exam';
     const done = state.mastered.has(sec.id);
+    const erl = $('#explainRailLabel');
+    if (erl) erl.textContent = isExam ? '真题精讲' : '精讲释义';
     const tabs = [
       { key: 'learn', icon: isExam ? 'target' : 'spark', label: isExam ? '逐题精讲' : '精讲' },
       { key: 'cards', icon: 'cards', label: isExam ? '背诵卡' : '名词卡', count: exp.terms.length },
@@ -596,7 +599,7 @@
     ];
     explainHead.innerHTML = `
       <div class="explain-title-row">
-        <div class="explain-title-block" id="explainTitleBlock" role="button" tabindex="0" title="${state.headCollapsed ? '点击展开标题' : '点击收起标题'}" aria-expanded="${!state.headCollapsed}">
+        <div class="explain-title-block" id="explainTitleBlock" role="button" tabindex="0" title="${state.headCollapsed ? '点击展开精讲栏' : '点击收起精讲栏'}" aria-expanded="${!state.headCollapsed}">
           <div class="explain-kicker"><span class="kind">${isExam ? '真题精讲' : '精读释义'}</span><span>${esc(sec.chapter)}</span>${icon('right', 'kicker-caret')}</div>
           <h2 class="explain-title">${esc(sec.title)}</h2>
         </div>
@@ -1368,7 +1371,7 @@
     };
     const onUp = () => { if (!dragging) return; dragging = false; sp.classList.remove('dragging'); document.body.style.userSelect = ''; };
     sp.addEventListener('pointerdown', (e) => {
-      if (window.innerWidth <= 980 || app.classList.contains('source-collapsed')) return;
+      if (window.innerWidth <= 980 || app.classList.contains('source-collapsed') || app.classList.contains('head-collapsed')) return;
       dragging = true; sp.classList.add('dragging'); document.body.style.userSelect = 'none';
       try { sp.setPointerCapture(e.pointerId); } catch (err) {}
       e.preventDefault();
@@ -1378,7 +1381,7 @@
     sp.addEventListener('pointercancel', onUp);
     sp.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      if (app.classList.contains('source-collapsed')) return;
+      if (app.classList.contains('source-collapsed') || app.classList.contains('head-collapsed')) return;
       e.preventDefault();
       const cur = parseFloat(getComputedStyle(workspace).getPropertyValue('--explain-w')) || 500;
       const next = clamp(cur + (e.key === 'ArrowLeft' ? 24 : -24), 360, 680);
@@ -1403,6 +1406,8 @@
         if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('#paneBarLeft')) { e.preventDefault(); toggleSource(); }
       });
     }
+    const explainRailEl = $('#explainRail');
+    if (explainRailEl) explainRailEl.addEventListener('click', toggleExplainHead);
     $('#drawerBackdrop').addEventListener('click', closeDrawer);
     $('#themeBtn').addEventListener('click', toggleTheme);
     $('#helpBtn').addEventListener('click', openHelp);

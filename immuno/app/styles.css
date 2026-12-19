@@ -324,6 +324,26 @@ html[data-theme="dark"] .icon-sun { display: block; }
 .splitter:hover::before, .splitter.dragging::before { left: 2px; width: 3px; background: var(--accent-soft-2); }
 .splitter:hover span, .splitter.dragging span { background: var(--accent); opacity: 1; height: 46px; }
 
+.explain-rail { display: none; }
+
+/* Collapsible explain pane (desktop) */
+@media (min-width: 981px) {
+  #app.head-collapsed .workspace { grid-template-columns: var(--outline-w) minmax(0, 1fr) 0px 40px; }
+  #app.head-collapsed .explain-pane .explain-head,
+  #app.head-collapsed .explain-pane .explain-scroll { display: none; }
+  #app.head-collapsed .explain-pane { background: var(--surface-2); border-left: 1px solid var(--line); }
+  #app.head-collapsed .splitter { opacity: 0; pointer-events: none; overflow: hidden; }
+  #app.head-collapsed .explain-rail {
+    display: flex; flex: 1; flex-direction: column; align-items: center; gap: 10px; width: 100%;
+    padding: 16px 0; border: 0; background: transparent; color: var(--ink-2); cursor: pointer;
+    font-family: var(--font-ui); font-size: 11.5px; font-weight: 700; letter-spacing: .2em;
+  }
+  #app.head-collapsed .explain-rail .icon { width: 16px; height: 16px; color: var(--accent); }
+  #app.head-collapsed .explain-rail span { writing-mode: vertical-rl; text-orientation: upright; }
+  #app.head-collapsed .explain-rail:hover { background: var(--surface-3); color: var(--accent-strong); }
+  #app.head-collapsed .explain-rail:focus-visible { outline: 2px solid var(--accent-soft-2); outline-offset: -3px; }
+}
+
 /* Collapsible source pane (desktop) */
 @media (min-width: 981px) {
   #app.source-collapsed .workspace { grid-template-columns: var(--outline-w) 40px 0px minmax(0, 1fr); }
@@ -340,6 +360,8 @@ html[data-theme="dark"] .icon-sun { display: block; }
   #app.source-collapsed .source-rail span { writing-mode: vertical-rl; text-orientation: upright; }
   #app.source-collapsed .source-rail:hover { background: var(--surface-3); color: var(--accent-strong); }
   #app.source-collapsed .source-rail:focus-visible { outline: 2px solid var(--accent-soft-2); outline-offset: -3px; }
+  #app.source-collapsed.head-collapsed .explain-pane { background: var(--bg); border-left: 0; }
+  #app.source-collapsed.head-collapsed .explain-rail { flex: none; width: 40px; height: 100%; margin-left: auto; background: var(--surface-2); border-left: 1px solid var(--line); }
 }
 
 /* Explain pane */
@@ -351,11 +373,6 @@ html[data-theme="dark"] .icon-sun { display: block; }
 .explain-title-block:hover .kicker-caret { color: var(--accent-strong); }
 .explain-title-block:focus-visible { outline: 2px solid var(--accent-soft-2); outline-offset: 4px; }
 .explain-kicker .kicker-caret { width: 12px; height: 12px; color: var(--faint); transform: rotate(90deg); transition: transform .2s, color .18s; flex: none; }
-#app.head-collapsed .explain-kicker .kicker-caret { transform: rotate(0deg); }
-#app.head-collapsed .explain-title { display: none; }
-#app.head-collapsed .explain-kicker { margin-bottom: 0; }
-#app.head-collapsed .explain-head { padding-top: 10px; }
-#app.head-collapsed .explain-tabs { margin-top: 7px; }
 .explain-head-actions { display: flex; align-items: center; gap: 6px; flex: none; }
 .print-btn { display: inline-flex; }
 .explain-kicker { display: flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 700; letter-spacing: .1em; color: var(--amber); text-transform: uppercase; margin-bottom: 5px; }
@@ -805,10 +822,11 @@ html[data-theme="dark"] .toast { background: var(--accent-soft-2); color: var(--
   html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
   #app, .workspace, .explain-pane { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; background: #fff !important; }
   .workspace { grid-template-columns: 1fr !important; padding: 0 !important; }
-  .topbar, .outline, .drawer-backdrop, .splitter, .source-pane, .mobile-tabs, .modal-root, .toast, .source-rail, .outline-rail,
+  .topbar, .outline, .drawer-backdrop, .splitter, .source-pane, .mobile-tabs, .modal-root, .toast, .source-rail, .outline-rail, .explain-rail,
   .explain-head .explain-tabs, .explain-head .explain-head-actions, .section-nav { display: none !important; }
   .explain-head { padding: 0 0 10px !important; border-bottom: 1px solid #ddd !important; background: #fff !important; position: static !important; }
-  #app.head-collapsed .explain-title { display: block !important; }
+  #app.head-collapsed .explain-pane .explain-head,
+  #app.head-collapsed .explain-pane .explain-scroll { display: block !important; }
   .explain-kicker .kicker-caret { display: none !important; }
   .explain-scroll { overflow: visible !important; height: auto !important; max-height: none !important; scroll-behavior: auto !important; }
   #explainContent { max-width: none !important; padding: 12px 0 0 !important; }
