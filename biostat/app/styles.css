@@ -294,13 +294,16 @@ html[data-theme="dark"] .icon-sun { display: block; }
 .term-link.sync-current { background: var(--accent-soft); color: var(--accent-strong); border-bottom-color: var(--accent); }
 .term-link.active { background: var(--hl); color: var(--hl-ink); border-bottom-color: var(--amber); }
 
-.orig-table-wrap { margin: 16px 0 22px; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; background: var(--surface); box-shadow: var(--shadow-sm); }
-.orig-table { width: 100%; border-collapse: collapse; font-family: var(--font-ui); font-size: 12.5px; line-height: 1.55; color: var(--ink-2); min-width: 520px; }
-.orig-table th { background: var(--surface-3); color: var(--ink); font-weight: 600; text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; font-size: 11.5px; }
-.orig-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.orig-table tr:last-child td { border-bottom: 0; }
-.orig-table td.num { text-align: center; font-family: var(--font-mono); color: var(--accent-strong); white-space: nowrap; letter-spacing: .06em; }
-.orig-table tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+.orig-table-wrap { margin: 16px 0 22px; border: 1px solid var(--line); border-radius: 12px; overflow-x: auto; background: var(--surface); box-shadow: var(--shadow-sm); max-width: 100%; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.orig-table { width: 100%; border-collapse: collapse; font-family: var(--font-ui); font-size: 12.5px; line-height: 1.55; color: var(--ink-2); min-width: 0; }
+.orig-table.wide { min-width: 660px; }
+.orig-table caption, .orig-table-cap { caption-side: top; text-align: left; font-family: var(--font-ui); font-size: 12px; line-height: 1.5; color: var(--muted); padding: 9px 10px 6px; background: var(--surface); font-weight: 600; }
+.orig-table th { background: var(--surface-3); color: var(--ink); font-weight: 600; text-align: left; padding: 8px 9px; border: 1px solid var(--line-strong); white-space: normal; overflow-wrap: break-word; vertical-align: middle; font-size: 11.8px; }
+.orig-table td { padding: 8px 9px; border: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
+.orig-table td[rowspan]:not([rowspan="1"]), .orig-table th[rowspan]:not([rowspan="1"]) { background: var(--surface-2); font-weight: 600; color: var(--ink); }
+.orig-table td[colspan]:not([colspan="1"]) { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+.orig-table td.num { text-align: center; font-family: var(--font-mono); color: var(--accent-strong); letter-spacing: .04em; }
+.orig-table tbody tr:nth-child(even) td:not([rowspan]):not([colspan]) { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
 
 .source-body .exam-note { font-family: var(--font-ui); font-size: 12.5px; line-height: 1.75; color: var(--muted); background: var(--surface-2); border: 1px dashed var(--line-strong); border-radius: 10px; padding: 10px 13px; margin-bottom: 16px; text-align: left; }
 .source-body ol.exam-list { margin: 8px 0 18px; padding-left: 0; list-style: none; counter-reset: ex; }
@@ -920,3 +923,57 @@ a.home-link { text-decoration: none; }
 .help-credit { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 11.5px; color: var(--muted); }
 .help-credit span:first-child { color: var(--ink-2); font-weight: 600; }
 .help-credit span:nth-child(2) { color: var(--accent-strong); font-weight: 600; letter-spacing: .04em; }
+
+/* ==========================================================================
+   原文图片、图片墙与原图灯箱
+   ========================================================================== */
+body.lb-open { overflow: hidden; }
+.source-body img { max-width: 100%; height: auto; }
+.source-fig { margin: 16px 0 22px; padding: 12px 12px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-sm); max-width: 100%; break-inside: avoid; }
+.source-fig img { display: block; margin: 0 auto; max-width: 100%; height: auto; border-radius: 6px; background: #fff; cursor: zoom-in; transition: box-shadow .15s ease; }
+.source-fig img:hover { box-shadow: 0 0 0 2px var(--accent-soft-2); }
+.source-fig figcaption { margin-top: 9px; font-family: var(--font-ui); font-size: 12px; line-height: 1.6; color: var(--muted); text-align: center; overflow-wrap: break-word; }
+.source-fig.source-fig-inline { display: inline-block; margin: 6px 4px; padding: 3px; vertical-align: middle; box-shadow: none; border: 0; background: transparent; }
+.source-fig.source-fig-inline img { display: inline-block; max-height: 2.2em; width: auto; vertical-align: middle; cursor: zoom-in; }
+.source-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin: 12px 0 20px; }
+.source-gallery .source-fig { margin: 0; padding: 9px 9px 8px; display: flex; flex-direction: column; justify-content: space-between; }
+.source-gallery .source-fig img { width: 100%; max-height: 230px; object-fit: contain; }
+.source-gallery .source-fig figcaption { font-size: 11.5px; margin-top: 7px; text-align: left; }
+.source-subhead { margin: 26px 0 10px; padding: 7px 12px; border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 8px 8px 0; font-family: var(--font-ui); font-size: 14px; font-weight: 700; color: var(--ink); }
+@media (max-width: 640px) {
+  .source-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .source-gallery .source-fig img { max-height: 175px; }
+  .source-gallery .source-fig figcaption { font-size: 10.5px; }
+}
+
+.img-lightbox { position: fixed; inset: 0; z-index: 9999; background: rgba(10, 16, 13, .93); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 52px 68px 58px; user-select: none; }
+.img-lightbox[hidden] { display: none !important; }
+.img-lightbox-stage { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 6px; }
+.img-lightbox img { max-width: 100%; max-height: calc(100vh - 165px); object-fit: contain; background: #fff; border-radius: 6px; box-shadow: 0 20px 60px rgba(0, 0, 0, .45); cursor: zoom-in; margin: auto; }
+.img-lightbox img.zoomed { max-width: none; max-height: none; cursor: zoom-out; }
+.img-lightbox-cap { margin-top: 12px; color: #e8efea; font-size: 13px; line-height: 1.5; text-align: center; max-width: 900px; }
+.img-lightbox-bar { position: absolute; top: 12px; left: 22px; right: 22px; display: flex; justify-content: space-between; align-items: center; color: #cfdad3; font-size: 13px; z-index: 2; }
+.img-lightbox-tools { display: flex; gap: 8px; }
+.img-lightbox button { background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .22); border-radius: 10px; padding: 6px 13px; font-size: 13px; cursor: pointer; font-family: var(--font-ui); }
+.img-lightbox button:hover { background: rgba(255, 255, 255, .25); }
+.img-lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 68px; font-size: 30px !important; display: flex; align-items: center; justify-content: center; padding: 0 !important; }
+.img-lightbox-prev { left: 12px; }
+.img-lightbox-next { right: 12px; }
+@media (max-width: 640px) {
+  .img-lightbox { padding: 46px 10px 48px; }
+  .img-lightbox-nav { width: 34px; height: 54px; font-size: 24px !important; background: rgba(0, 0, 0, .5); }
+  .img-lightbox-prev { left: 4px; }
+  .img-lightbox-next { right: 4px; }
+  .img-lightbox-cap { font-size: 11.5px; }
+}
+@media print { .img-lightbox { display: none !important; } }
+
+.source-body img.formula-inline { display: inline-block; max-height: 2.6em; width: auto; vertical-align: middle; margin: 0 1px; background: #fff; border-radius: 3px; cursor: zoom-in; }
+
+/* 原图/原表对照折叠块 */
+.orig-details { margin: -6px 0 20px; border: 1px dashed var(--line-strong); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.orig-details summary { padding: 8px 12px; font-size: 12px; color: var(--accent-strong); cursor: pointer; font-family: var(--font-ui); user-select: none; list-style: none; }
+.orig-details summary::-webkit-details-marker { display: none; }
+.orig-details summary::before { content: "\25b8"; font-size: 12px; margin-right: 6px; }
+.orig-details[open] summary::before { content: "\25be"; }
+.orig-details .source-fig, .orig-details .orig-table-wrap { margin: 4px 10px 12px; box-shadow: none; }

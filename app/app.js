@@ -11,7 +11,7 @@
     examSub: '大三上 · 药理历年真题',
     author: '动医241赵弘扬',
     slogan: '随便共享，严禁转卖',
-    thanks: '感谢动医院辩论队，特别感谢 yzf 学长',
+    thanks: '感谢动医院辩论队，特别感谢杨泽帆学长',
     examDefault: 'exam-2025',
     popular: ['青霉素G', '首过效应', '肝肠循环', '糖皮质激素', '抗球虫药', '消毒防腐药', '阿莫西林', '不良反应'],
     helpExam: '收录 2018、2020、2022–2026 年真题，逐题给出采分点与答题框架；每道真题都配有对应自测题（按题号标注）。',
@@ -359,6 +359,7 @@
           <span class="credit-thanks">${esc(CFG.thanks)}</span>
         </div>
       </footer>`;
+    enhanceSourceMedia($('#sourceBody'), sec);
     if (!isExam) applyTermHighlights($('#sourceBody'), exp, sec);
   }
 
@@ -383,7 +384,7 @@
       acceptNode(node) {
         if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         const p = node.parentElement;
-        if (!p || p.closest('.term-link, script, style, .orig-table th, .exam-note')) return NodeFilter.FILTER_REJECT;
+        if (!p || p.closest('.term-link, script, style, .orig-table th, .exam-note, figcaption, .source-fig')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       },
     });
@@ -581,6 +582,164 @@
     sync.cur = 0; sync.target = 0; sync.selfTop = -1;
     $$('.term-card.sync-active', explainContent).forEach(el => el.classList.remove('sync-active'));
     $$('.term-link.sync-current', sourceContent).forEach(el => el.classList.remove('sync-current'));
+  }
+
+  /* ---------------------------------------------------- source tables & images */
+  function enhanceSourceMedia(root, sec) {
+    if (!root) return;
+    // 1) 任何未包裹的裸表格补横向滚动容器；按有效列数决定是否加宽滚动
+    Array.from(root.querySelectorAll('table')).forEach(tb => {
+      if (!tb.classList.contains('orig-table')) tb.classList.add('orig-table');
+      if (!tb.parentElement || !tb.parentElement.classList.contains('orig-table-wrap')) {
+        const wrap = document.createElement('div');
+        wrap.className = 'orig-table-wrap';
+        tb.parentNode.insertBefore(wrap, tb);
+        wrap.appendChild(tb);
+      }
+      let maxCols = 1;
+      Array.from(tb.rows || []).forEach(tr => {
+        let n = 0;
+        Array.from(tr.cells).forEach(c => { n += Number(c.getAttribute('colspan') || 1); });
+        if (n > maxCols) maxCols = n;
+      });
+      if (maxCols >= 5) tb.classList.add('wide');
+      // 无 thead 但首行全为 th 时，保持原样；补齐 alt 语义
+    });
+    // 2) 图片懒加载、兜底包装为 figure、alt 文本
+    Array.from(root.querySelectorAll('img')).forEach(img => {
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.title = '点击放大查看';
+      if (img.classList.contains('formula-inline')) {
+        if (!img.getAttribute('alt')) img.setAttribute('alt', '公式');
+        return;
+      }
+      let fig = img.closest('figure');
+      if (!fig || !fig.classList.contains('source-fig')) {
+        const p = img.parentElement;
+        const capText = (img.getAttribute('alt') || '').trim();
+        if (p && p.tagName === 'P' && p.querySelectorAll('img').length === 1 && (p.textContent || '').trim().length <= 60) {
+          const f = document.createElement('figure');
+          f.className = 'source-fig';
+          p.parentNode.replaceChild(f, p);
+          f.appendChild(img);
+          if (capText) {
+            const fc = document.createElement('figcaption');
+            fc.textContent = capText;
+            f.appendChild(fc);
+          }
+          fig = f;
+        } else {
+          const f = document.createElement('figure');
+          f.className = 'source-fig';
+          img.parentNode.insertBefore(f, img);
+          f.appendChild(img);
+          if (capText) {
+            const fc = document.createElement('figcaption');
+            fc.textContent = capText;
+            f.appendChild(fc);
+          }
+          fig = f;
+        }
+      }
+      const cap = fig.querySelector('figcaption');
+      if (!img.getAttribute('alt') || img.getAttribute('alt') === '图片') {
+        img.setAttribute('alt', (cap ? cap.textContent : '') || (sec ? sec.title : '') || '原文配图');
+      }
+      img.title = '点击放大查看';
+    });
+  }
+
+  /* ---------------------------------------------------- image lightbox viewer */
+  let lbState = { list: [], idx: 0, open: false };
+  let lbEl = null;
+
+  function ensureLightbox() {
+    if (lbEl) return lbEl;
+    lbEl = document.createElement('div');
+    lbEl.className = 'img-lightbox';
+    lbEl.id = 'imgLightbox';
+    lbEl.hidden = true;
+    lbEl.setAttribute('role', 'dialog');
+    lbEl.setAttribute('aria-label', '原图查看器');
+    lbEl.innerHTML = `
+      <div class="img-lightbox-bar">
+        <span class="img-lightbox-count"></span>
+        <div class="img-lightbox-tools">
+          <button type="button" data-lb="fit" title="适应窗口">适应窗口</button>
+          <button type="button" data-lb="close" title="关闭 (Esc)">关闭 ✕</button>
+        </div>
+      </div>
+      <button type="button" class="img-lightbox-nav img-lightbox-prev" data-lb="prev" aria-label="上一张">‹</button>
+      <div class="img-lightbox-stage"><img alt=""></div>
+      <button type="button" class="img-lightbox-nav img-lightbox-next" data-lb="next" aria-label="下一张">›</button>
+      <div class="img-lightbox-cap"></div>`;
+    document.body.appendChild(lbEl);
+    lbEl.addEventListener('click', (e) => {
+      const btn = e.target.closest && e.target.closest('[data-lb]');
+      if (btn) {
+        const a = btn.getAttribute('data-lb');
+        if (a === 'close') closeLightbox();
+        else if (a === 'prev') stepLightbox(-1);
+        else if (a === 'next') stepLightbox(1);
+        else if (a === 'fit') lbEl.querySelector('img').classList.remove('zoomed');
+        return;
+      }
+      if (e.target.tagName === 'IMG') { e.target.classList.toggle('zoomed'); return; }
+      if (e.target === lbEl || e.target.classList.contains('img-lightbox-stage')) closeLightbox();
+    });
+    let tx = null, ty = null;
+    lbEl.addEventListener('touchstart', (e) => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } }, { passive: true });
+    lbEl.addEventListener('touchend', (e) => {
+      if (tx === null || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      tx = ty = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) stepLightbox(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    return lbEl;
+  }
+
+  function openLightbox(img) {
+    const root = $('#sourceBody') || document;
+    const imgs = Array.from(root.querySelectorAll('img'));
+    const list = imgs.map(el => {
+      const fig = el.closest('figure');
+      const cap = fig ? (fig.querySelector('figcaption') || {}).textContent || '' : (el.getAttribute('alt') || '');
+      return { src: el.getAttribute('src'), cap: cap.trim(), full: el.src };
+    });
+    const idx = imgs.indexOf(img);
+    lbState = { list: list.length ? list : [{ src: img.src, cap: img.alt || '', full: img.src }], idx: Math.max(0, idx), open: true };
+    ensureLightbox();
+    lbEl.hidden = false;
+    renderLightbox();
+    document.body.classList.add('lb-open');
+  }
+
+  function renderLightbox() {
+    if (!lbEl || !lbState.list.length) return;
+    const item = lbState.list[lbState.idx];
+    const im = lbEl.querySelector('img');
+    im.classList.remove('zoomed');
+    im.src = item.full || item.src;
+    im.alt = item.cap || '原文原图';
+    lbEl.querySelector('.img-lightbox-count').textContent = `${lbState.idx + 1} / ${lbState.list.length}`;
+    lbEl.querySelector('.img-lightbox-cap').textContent = item.cap || '';
+    const multi = lbState.list.length > 1;
+    lbEl.querySelector('.img-lightbox-prev').style.display = multi ? '' : 'none';
+    lbEl.querySelector('.img-lightbox-next').style.display = multi ? '' : 'none';
+  }
+
+  function stepLightbox(d) {
+    if (!lbState.list.length) return;
+    const n = lbState.list.length;
+    lbState.idx = ((lbState.idx + d) % n + n) % n;
+    renderLightbox();
+  }
+
+  function closeLightbox() {
+    lbState.open = false;
+    if (lbEl) lbEl.hidden = true;
+    document.body.classList.remove('lb-open');
   }
 
   /* --------------------------------------------------------------- explain UI */
@@ -1391,6 +1550,10 @@
 
   /* ------------------------------------------------------------------- events */
   function bindEvents() {
+    sourceContent.addEventListener('click', (e) => {
+      const t = e.target;
+      if (t && t.tagName === 'IMG' && t.closest('#sourceBody')) { e.preventDefault(); openLightbox(t); }
+    });
     $('#outlineBtn').addEventListener('click', toggleOutline);
     $('#menuBtn').addEventListener('click', toggleOutline);
     const outlineHeadEl = $('#outlineHead');
@@ -1566,6 +1729,13 @@
     helpModal.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeHelp(); });
 
     document.addEventListener('keydown', (e) => {
+      if (lbState.open) {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeLightbox(); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); stepLightbox(e.key === 'ArrowRight' ? 1 : -1); }
+        else if (e.key === 'Home') { e.preventDefault(); lbState.idx = 0; renderLightbox(); }
+        else if (e.key === 'End') { e.preventDefault(); lbState.idx = lbState.list.length - 1; renderLightbox(); }
+        return;
+      }
       const mod = e.ctrlKey || e.metaKey;
       if (mod && e.key.toLowerCase() === 'k') {
         e.preventDefault();

@@ -1,0 +1,6 @@
+/* 饲料学 · 真题原卷/回忆原照片补充（追加到 exp_exam.js 注入的真题节末尾） */
+(function(){
+  var EXTRA = {"exam-feed-2017":"\n<div class=\"source-subhead\">真题原图原照片（点击放大）</div>\n<figure class=\"source-fig\" style=\"grid-column:1/-1\"><img src=\"images/exams/exam_2017.jpg\" alt=\"2017 饲料学考试题（大三上）· 原整理照片\" loading=\"lazy\" decoding=\"async\"><figcaption>2017 饲料学考试题（大三上）· 原整理照片</figcaption></figure>","exam-feed-2019":"\n<div class=\"source-subhead\">真题原图原照片（点击放大）</div>\n<figure class=\"source-fig\" style=\"grid-column:1/-1\"><img src=\"images/exams/exam_2019.jpg\" alt=\"2019 饲料学真题回忆 · 原记录截图\" loading=\"lazy\" decoding=\"async\"><figcaption>2019 饲料学真题回忆 · 原记录截图</figcaption></figure>","exam-feed-additive2019":"\n<div class=\"source-subhead\">真题原图原照片（点击放大）</div>\n<figure class=\"source-fig\" style=\"grid-column:1/-1\"><img src=\"images/exams/exam_additive2019.jpg\" alt=\"饲料添加剂 2019 秋真题回忆 · 原记录截图\" loading=\"lazy\" decoding=\"async\"><figcaption>饲料添加剂 2019 秋真题回忆 · 原记录截图</figcaption></figure>"};
+  function strip(h){return (h||"").replace(/<img[^>]*\balt="([^"]*)"[^>]*>/gi," $1 ").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();}
+  (window.ORIGINAL_SECTIONS||[]).forEach(function(s){ if(EXTRA[s.id]){ s.html=(s.html||"")+"\n"+EXTRA[s.id]; s.plain=strip(s.html); } });
+})();
