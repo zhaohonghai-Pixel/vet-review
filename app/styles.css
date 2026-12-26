@@ -977,3 +977,17 @@ body.lb-open { overflow: hidden; }
 .orig-details summary::before { content: "\25b8"; font-size: 12px; margin-right: 6px; }
 .orig-details[open] summary::before { content: "\25be"; }
 .orig-details .source-fig, .orig-details .orig-table-wrap { margin: 4px 10px 12px; box-shadow: none; }
+
+/* 原资料彩色标注文字（还原杨泽帆学长 PDF 与课件中的红/蓝/青/橙/绿字色，含深色模式适配） */
+:root {
+  --tc-red: #e01111; --tc-blue: #1a36d9; --tc-cyan: #0080c0; --tc-orange: #d45d0b; --tc-green: #118a3e;
+}
+html[data-theme="dark"] {
+  --tc-red: #ff6f68; --tc-blue: #85a9ff; --tc-cyan: #56cdff; --tc-orange: #ff9f60; --tc-green: #53db82;
+}
+.tc-red, .tc-red .term-link { color: var(--tc-red); }
+.tc-blue, .tc-blue .term-link { color: var(--tc-blue); }
+.tc-cyan, .tc-cyan .term-link { color: var(--tc-cyan); }
+.tc-orange, .tc-orange .term-link { color: var(--tc-orange); }
+.tc-green, .tc-green .term-link { color: var(--tc-green); }
+.tc-red .term-link, .tc-blue .term-link, .tc-cyan .term-link, .tc-orange .term-link, .tc-green .term-link { border-bottom-color: currentColor; }
