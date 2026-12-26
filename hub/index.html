@@ -135,9 +135,23 @@
   .card.bio .go { background: linear-gradient(150deg, #3b6ea5 0%, #224873 100%); box-shadow: 0 10px 22px rgba(34, 72, 115, .24); }
   .card.histo .go { background: linear-gradient(150deg, #8f5ea3 0%, #5a3269 100%); box-shadow: 0 10px 22px rgba(90, 50, 105, .24); }
   .card.feed .go { background: linear-gradient(150deg, #6b9c3e 0%, #37591c 100%); box-shadow: 0 10px 22px rgba(55, 89, 28, .24); }
+  .card.patho::before { background: linear-gradient(90deg, #b23a3a 0%, #b23a3a 55%, #e6b16e 55%, #e6b16e 100%); }
+  .card.patho .mark { background: linear-gradient(150deg, #c44b4b 0%, #7d2222 100%); box-shadow: 0 8px 20px rgba(125, 34, 34, .25); }
+  .card.patho .bar i { background: linear-gradient(90deg, #b23a3a 0%, #e07b7b 100%); }
+  .card.patho .go { background: linear-gradient(150deg, #c44b4b 0%, #7d2222 100%); box-shadow: 0 10px 22px rgba(125, 34, 34, .22); }
+  .card.pathophys::before { background: linear-gradient(90deg, #4b5aa6 0%, #4b5aa6 55%, var(--accent) 55%, var(--accent) 100%); }
+  .card.pathophys .mark { background: linear-gradient(150deg, #5d6ec0 0%, #2d3670 100%); box-shadow: 0 8px 20px rgba(45, 54, 112, .25); }
+  .card.pathophys .bar i { background: linear-gradient(90deg, #4b5aa6 0%, #8a98e0 100%); }
+  .card.pathophys .go { background: linear-gradient(150deg, #5d6ec0 0%, #2d3670 100%); box-shadow: 0 10px 22px rgba(45, 54, 112, .22); }
+  .card.patholab::before { background: linear-gradient(90deg, #a04d7c 0%, #a04d7c 55%, #b23a3a 55%, #b23a3a 100%); }
+  .card.patholab .mark { background: linear-gradient(150deg, #b45e91 0%, #6b2c52 100%); box-shadow: 0 8px 20px rgba(107, 44, 82, .25); }
+  .card.patholab .bar i { background: linear-gradient(90deg, #a04d7c 0%, #d493bd 100%); }
+  .card.patholab .go { background: linear-gradient(150deg, #b45e91 0%, #6b2c52 100%); box-shadow: 0 10px 22px rgba(107, 44, 82, .22); }
+  .card.patho .card-head h3, .card.pathophys .card-head h3, .card.patholab .card-head h3 { font-size: 20px; letter-spacing: .02em; }
   .go:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 14px 28px rgba(20, 80, 63, .28); }
   .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .go small { font-weight: 400; opacity: .82; font-size: 12px; }
+  .go { white-space: nowrap; }
 
   /* footer credit */
   footer { margin-top: auto; padding: 34px 0 30px; }
@@ -317,6 +331,78 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
         </span>
       </a>
+
+      <!-- 动物病理解剖学 -->
+      <a class="card patho" href="../patho/app/index.html" data-subject="patho" id="cardPatho">
+        <div class="card-head">
+          <div class="mark" aria-hidden="true">解</div>
+          <div>
+            <h3>动物病理解剖学</h3>
+            <div class="sub">Animal Pathology · 精读研习台</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="ptMastered">0</b><span>已掌握节数</span></div>
+          <div class="stat"><b id="ptWrong">0</b><span>错题本</span></div>
+          <div class="stat"><b id="ptQuiz">0</b><span>已答自测题</span></div>
+        </div>
+        <div class="progress-row">
+          <div class="bar"><i id="ptBar"></i></div>
+          <em id="ptPct">0%</em>
+        </div>
+        <p class="status" id="ptStatus">尚未开始 —— 点击进入，从第一节开始</p>
+        <span class="go">进入动物病理解剖学 <small>精读研习台</small>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <!-- 动物病理生理学 -->
+      <a class="card pathophys" href="../pathophys/app/index.html" data-subject="pathophys" id="cardPathophys">
+        <div class="card-head">
+          <div class="mark" aria-hidden="true">理</div>
+          <div>
+            <h3>动物病理生理学</h3>
+            <div class="sub">Pathophysiology · 精读研习台</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="ppMastered">0</b><span>已掌握节数</span></div>
+          <div class="stat"><b id="ppWrong">0</b><span>错题本</span></div>
+          <div class="stat"><b id="ppQuiz">0</b><span>已答自测题</span></div>
+        </div>
+        <div class="progress-row">
+          <div class="bar"><i id="ppBar"></i></div>
+          <em id="ppPct">0%</em>
+        </div>
+        <p class="status" id="ppStatus">尚未开始 —— 点击进入，从第一节开始</p>
+        <span class="go">进入动物病理生理学 <small>精读研习台</small>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <!-- 动物病理解剖学实验 -->
+      <a class="card patholab" href="../patholab/app/index.html" data-subject="patholab" id="cardPathoLab">
+        <div class="card-head">
+          <div class="mark" aria-hidden="true">片</div>
+          <div>
+            <h3>动物病理解剖学实验</h3>
+            <div class="sub">Pathology Lab · 独立实验课</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="plMastered">0</b><span>已掌握节数</span></div>
+          <div class="stat"><b id="plWrong">0</b><span>错题本</span></div>
+          <div class="stat"><b id="plQuiz">0</b><span>已答自测题</span></div>
+        </div>
+        <div class="progress-row">
+          <div class="bar"><i id="plBar"></i></div>
+          <em id="plPct">0%</em>
+        </div>
+        <p class="status" id="plStatus">尚未开始 —— 点击进入，从第一节开始</p>
+        <span class="go">进入病理实验 <small>独立实验课</small>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </span>
+      </a>
     </div>
   </main>
 
@@ -347,7 +433,10 @@
     biostat: { key: 'vetbiostat-review-v1', total: 13 },
     histo:  { key: 'vethisto-review-v1', total: 24 },
     histolab: { key: 'vethistolab-review-v1', total: 9 },
-    feed:   { key: 'vetfeed-review-v1',  total: 19 }
+    feed:   { key: 'vetfeed-review-v1',  total: 19 },
+    patho:  { key: 'vetpatho-review-v1',  total: 19 },
+    pathophys: { key: 'vetpathophys-review-v1', total: 21 },
+    patholab: { key: 'vetpatholab-review-v1', total: 6 }
   };
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; }
@@ -397,6 +486,9 @@
     paint('h', CFG.histo, 'cardHisto');
     paint('hl', CFG.histolab, 'cardHistoLab');
     paint('f', CFG.feed, 'cardFeed');
+    paint('pt', CFG.patho, 'cardPatho');
+    paint('pp', CFG.pathophys, 'cardPathophys');
+    paint('pl', CFG.patholab, 'cardPathoLab');
   }
   paintAll();
   var btn = document.getElementById('resetView');
