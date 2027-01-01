@@ -16,7 +16,7 @@
     popular: ['青霉素G', '首过效应', '肝肠循环', '糖皮质激素', '抗球虫药', '消毒防腐药', '阿莫西林', '不良反应'],
     helpExam: '收录 2018、2020、2022–2026 年真题，逐题给出采分点与答题框架；每道真题都配有对应自测题（按题号标注）。',
     helpFoot: '内容仅供参考。',
-    hub: '../hub/index.html',
+    hub: '../../hub/index.html',
     single: false,
   }, window.APP_CONFIG || {});
 

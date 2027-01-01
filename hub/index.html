@@ -76,7 +76,6 @@
   @media (min-width: 1024px) {
     .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .grid > .card { grid-column: span 2; }
-    .grid > .card:nth-last-child(-n+2) { grid-column: span 3; }
   }
   @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
   .card {
@@ -159,10 +158,11 @@
   .card.surg .mark { background: linear-gradient(150deg, #c88443 0%, #7b431c 100%); box-shadow: 0 8px 20px rgba(123, 67, 28, .25); }
   .card.surg .bar i { background: linear-gradient(90deg, #9a5b2c 0%, #dda86a 100%); }
   .card.surg .go { background: linear-gradient(150deg, #c88443 0%, #7b431c 100%); box-shadow: 0 10px 22px rgba(123, 67, 28, .22); }
-  .card.patho .card-head h3, .card.pathophys .card-head h3, .card.patholab .card-head h3, .card.viro .card-head h3, .card.surg .card-head h3 { font-size: 20px; letter-spacing: .02em; }
-  @media (min-width: 1024px) {
-    .grid > .card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; width: calc((100% - 40px) / 3); justify-self: center; }
-  }
+  .card.biochem::before { background: linear-gradient(90deg, #14796f 0%, #14796f 55%, #2fb3a4 55%, #2fb3a4 100%); }
+  .card.biochem .mark { background: linear-gradient(150deg, #2aa89a 0%, #0f5d55 100%); box-shadow: 0 8px 20px rgba(15, 93, 85, .25); }
+  .card.biochem .bar i { background: linear-gradient(90deg, #14796f 0%, #5fd0c1 100%); }
+  .card.biochem .go { background: linear-gradient(150deg, #2aa89a 0%, #0f5d55 100%); box-shadow: 0 10px 22px rgba(15, 93, 85, .22); }
+  .card.patho .card-head h3, .card.pathophys .card-head h3, .card.patholab .card-head h3, .card.viro .card-head h3, .card.surg .card-head h3, .card.biochem .card-head h3 { font-size: 20px; letter-spacing: .02em; }
   .go:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 14px 28px rgba(20, 80, 63, .28); }
   .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .go small { font-weight: 400; opacity: .82; font-size: 12px; }
@@ -466,6 +466,30 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
         </span>
       </a>
+
+      <!-- 动物生物化学 -->
+      <a class="card biochem" href="../biochem/app/index.html" data-subject="biochem" id="cardBiochem">
+        <div class="card-head">
+          <div class="mark" aria-hidden="true">化</div>
+          <div>
+            <h3>动物生物化学</h3>
+            <div class="sub">Animal Biochemistry · 精读研习台（不含机能生化）</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="bcMastered">0</b><span>已掌握节数</span></div>
+          <div class="stat"><b id="bcWrong">0</b><span>错题本</span></div>
+          <div class="stat"><b id="bcQuiz">0</b><span>已答自测题</span></div>
+        </div>
+        <div class="progress-row">
+          <div class="bar"><i id="bcBar"></i></div>
+          <em id="bcPct">0%</em>
+        </div>
+        <p class="status" id="bcStatus">尚未开始 —— 点击进入，从第一节开始</p>
+        <span class="go">进入动物生物化学 <small>精读研习台</small>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </span>
+      </a>
     </div>
   </main>
 
@@ -501,7 +525,8 @@
     pathophys: { key: 'vetpathophys-review-v1', total: 21 },
     patholab: { key: 'vetpatholab-review-v1', total: 6 },
     viro: { key: 'vetviro-review-v1', total: 18 },
-    surg: { key: 'vetsurg-review-v1', total: 73 }
+    surg: { key: 'vetsurg-review-v1', total: 73 },
+    biochem: { key: 'vetbiochem-review-v1', total: 53 }
   };
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; }
@@ -556,6 +581,7 @@
     paint('pl', CFG.patholab, 'cardPathoLab');
     paint('v', CFG.viro, 'cardViro');
     paint('su', CFG.surg, 'cardSurg');
+    paint('bc', CFG.biochem, 'cardBiochem');
   }
   paintAll();
   var btn = document.getElementById('resetView');
