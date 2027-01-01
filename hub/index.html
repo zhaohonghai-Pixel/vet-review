@@ -147,7 +147,14 @@
   .card.patholab .mark { background: linear-gradient(150deg, #b45e91 0%, #6b2c52 100%); box-shadow: 0 8px 20px rgba(107, 44, 82, .25); }
   .card.patholab .bar i { background: linear-gradient(90deg, #a04d7c 0%, #d493bd 100%); }
   .card.patholab .go { background: linear-gradient(150deg, #b45e91 0%, #6b2c52 100%); box-shadow: 0 10px 22px rgba(107, 44, 82, .22); }
+  .card.viro::before { background: linear-gradient(90deg, #2b7a8c 0%, #2b7a8c 55%, var(--violet) 55%, var(--violet) 100%); }
+  .card.viro .mark { background: linear-gradient(150deg, #3a9fb5 0%, #185868 100%); box-shadow: 0 8px 20px rgba(24, 88, 104, .25); }
+  .card.viro .bar i { background: linear-gradient(90deg, #2b7a8c 0%, #6cc3d6 100%); }
+  .card.viro .go { background: linear-gradient(150deg, #3a9fb5 0%, #185868 100%); box-shadow: 0 10px 22px rgba(24, 88, 104, .22); }
   .card.patho .card-head h3, .card.pathophys .card-head h3, .card.patholab .card-head h3 { font-size: 20px; letter-spacing: .02em; }
+  @media (min-width: 1024px) {
+    .grid > .card:last-child:nth-child(3n + 1) { grid-column: 1 / -1; width: calc((100% - 40px) / 3); justify-self: center; }
+  }
   .go:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 14px 28px rgba(20, 80, 63, .28); }
   .go svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .go small { font-weight: 400; opacity: .82; font-size: 12px; }
@@ -403,6 +410,30 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
         </span>
       </a>
+
+      <!-- 兽医病毒学 -->
+      <a class="card viro" href="../viro/app/index.html" data-subject="viro" id="cardViro">
+        <div class="card-head">
+          <div class="mark" aria-hidden="true">毒</div>
+          <div>
+            <h3>兽医病毒学</h3>
+            <div class="sub">VetVirology · 精读研习台</div>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><b id="vMastered">0</b><span>已掌握节数</span></div>
+          <div class="stat"><b id="vWrong">0</b><span>错题本</span></div>
+          <div class="stat"><b id="vQuiz">0</b><span>已答自测题</span></div>
+        </div>
+        <div class="progress-row">
+          <div class="bar"><i id="vBar"></i></div>
+          <em id="vPct">0%</em>
+        </div>
+        <p class="status" id="vStatus">尚未开始 —— 点击进入，从第一节开始</p>
+        <span class="go">进入兽医病毒学 <small>精读研习台</small>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+        </span>
+      </a>
     </div>
   </main>
 
@@ -436,7 +467,8 @@
     feed:   { key: 'vetfeed-review-v1',  total: 19 },
     patho:  { key: 'vetpatho-review-v1',  total: 19 },
     pathophys: { key: 'vetpathophys-review-v1', total: 21 },
-    patholab: { key: 'vetpatholab-review-v1', total: 6 }
+    patholab: { key: 'vetpatholab-review-v1', total: 6 },
+    viro: { key: 'vetviro-review-v1', total: 18 }
   };
   function read(key) {
     try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; }
@@ -489,6 +521,7 @@
     paint('pt', CFG.patho, 'cardPatho');
     paint('pp', CFG.pathophys, 'cardPathophys');
     paint('pl', CFG.patholab, 'cardPathoLab');
+    paint('v', CFG.viro, 'cardViro');
   }
   paintAll();
   var btn = document.getElementById('resetView');
